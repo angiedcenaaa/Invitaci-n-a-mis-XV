@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Te invito a mis XV - Damilexi Ruiz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* Concepto: una tira vertical tipo invitación de sobre lila; cada sección es una "hoja" de papel lila o beige, con detalles dorados. */
+:root{
+  --lila:#b08fc0;
+  --lila-claro:#c9b1d6;
+  --lila-hondo:#5b3a52;
+  --tinta:#2c1448;
+  --beige:#d8d0bc;
+  --beige-claro:#e8e2d3;
+  --oro:#b8963e;
+  --oro-claro:#e2c872;
+  --crema:#f8f5ee;
+  --script:'Poppins','Helvetica Neue',Arial,sans-serif;
+  --serif:'Poppins','Helvetica Neue',Arial,sans-serif;
+  --caps:'Poppins','Helvetica Neue',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--beige);
+  color:var(--tinta);
+  font-family:var(--serif);
+  font-size:16px;
+  font-weight:300;
+  line-height:1.7;
+  display:flex;
+  justify-content:center;
+  -webkit-font-smoothing:antialiased;
+}
+.tira{
+  width:100%;
+  min-width:0;
+  background:var(--beige);
+}
+.hoja{
+  position:relative;
+  padding-block:3.2rem;
+  padding-left:max(24px,env(safe-area-inset-left,0px));
+  padding-right:max(24px,env(safe-area-inset-right,0px));
+  text-align:center;
+  overflow:hidden;
+}
+.hoja > *{position:relative;z-index:1;max-width:520px;margin-inline:auto!important}
+.papel-lila{
+  background-color:var(--lila);
+  background-image:
+    radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.4px),
+    radial-gradient(rgba(60,20,80,.08) 1px,transparent 1.4px),
+    linear-gradient(180deg,#b596c4,#a985ba);
+  background-size:7px 7px,11px 11px,100% 100%;
+}
+.papel-beige{
+  background-color:var(--beige);
+  background-image:
+    radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.4px),
+    radial-gradient(rgba(90,70,40,.07) 1px,transparent 1.4px),
+    linear-gradient(180deg,#d9d1be,#cfc6b0);
+  background-size:7px 7px,11px 11px,100% 100%;
+}
+.script{font-family:var(--script);font-weight:200;font-style:italic;letter-spacing:-.01em;color:var(--tinta);line-height:1.15;margin:0}
+.caps{font-family:var(--caps);letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+.titulo{font-size:clamp(2.2rem,1.7rem + 2vw,3.1rem);margin-block-end:.5rem;text-wrap:balance}
+.filete{
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+  margin:1.6rem auto;max-width:260px;color:var(--oro);
+}
+.filete::before,.filete::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--oro),transparent)}
+.filete i{width:7px;height:7px;background:var(--oro);transform:rotate(45deg);display:block}
+
+/* Portada */
+.portada{padding:0;display:flex;justify-content:center;background:#a985ba}
+.portada > .sobre{
+  position:relative;width:100%;max-width:none;margin:0;
+  aspect-ratio:533/800;
+  background:#a985ba url(img/sobre.jpg) center/cover no-repeat;
+}
+.portada .sello{
+  position:absolute;left:50%;top:44%;
+  width:36%;aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  background:none;border:0;padding:0;cursor:pointer;border-radius:50%;
+  animation:latido 2.6s ease-in-out infinite;
+}
+.portada .sello:focus-visible{outline:2px solid #fff;outline-offset:6px}
+.portada .toca{
+  position:absolute;left:0;right:0;top:calc(44% - 22%);max-width:none;
+  font-size:.7rem;color:#fff;letter-spacing:.34em;
+  text-shadow:0 1px 3px rgba(60,20,80,.5);
+}
+.portada .abajo{
+  position:absolute;left:50%;bottom:9%;transform:translateX(-50%);
+  width:34px;height:34px;color:#fff;animation:sube 1.8s ease-in-out infinite;
+}
+@keyframes latido{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.045)}}
+@keyframes sube{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-8px)}}
+
+/* Foto y reproductor */
+.foto-bloque{padding:0;background:var(--lila);position:relative;line-height:0}
+.foto{display:block;width:100%;aspect-ratio:445/640;object-fit:cover}
+.foto-bloque{max-width:none}
+#abrir{max-width:none}
+.ola{display:block;width:100%;height:48px;position:absolute;left:0;bottom:-1px;z-index:2}
+.nombre{font-family:var(--caps);font-size:1.45rem;font-weight:600;letter-spacing:.42em;margin:0;padding-left:.42em;color:var(--tinta)}
+.reproductor{padding-top:1.5rem;padding-bottom:3rem}
+.reproductor .cancion{font-size:.8rem;font-weight:300;font-style:italic;color:var(--lila-hondo);margin:.3rem 0 1rem}
+.pista{height:3px;background:rgba(255,255,255,.35);border-radius:2px;max-width:220px;margin:0 auto 1rem;position:relative;overflow:hidden}
+.pista b{position:absolute;inset:0 auto 0 0;width:0;background:#fff}
+.controles{display:flex;justify-content:center;align-items:center;gap:1.4rem}
+.ctl{background:none;border:0;color:var(--crema);cursor:pointer;padding:.4rem;display:grid;place-items:center}
+.ctl svg{width:26px;height:26px;fill:currentColor}
+.ctl.play{width:56px;height:56px;border-radius:50%;background:var(--crema);color:var(--lila-hondo)}
+.ctl.play svg{width:24px;height:24px}
+.ctl:focus-visible{outline:2px solid var(--tinta);outline-offset:3px;border-radius:50%}
+.nota-musica{font-size:.85rem;color:var(--lila-hondo);margin-top:.9rem;min-height:1.3em}
+.siguiente{
+  display:inline-flex;align-items:center;gap:.4rem;margin-top:1.6rem;
+  background:var(--lila-hondo);color:#f0e4d4;text-decoration:none;
+  font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.45rem 1.1rem;border-radius:99px;
+}
+.siguiente svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8}
+.siguiente:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+
+/* Mensaje */
+.mensaje p{margin:0 auto 1.1rem;max-width:34ch;font-size:.95rem;line-height:1.75;color:var(--tinta);text-wrap:pretty}
+.versiculo{font-style:italic;font-weight:300}
+.versiculo small{display:block;font-style:normal;font-weight:600;font-size:.78rem;margin-top:.35rem;letter-spacing:.2em;text-transform:uppercase}
+
+/* Fecha */
+.fecha{display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1rem;align-items:center;max-width:320px;margin:1.4rem auto 0}
+.fecha .dia-sem,.fecha .mes{
+  font-family:var(--caps);font-weight:500;letter-spacing:.14em;color:var(--crema);font-size:.88rem;
+  padding:.6rem 0;border-top:1px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.85);
+}
+.fecha .num{
+  grid-column:1/-1;font-family:var(--caps);font-weight:200;font-size:6rem;line-height:1;letter-spacing:-.04em;
+  color:var(--lila-hondo);margin-top:.6rem;
+}
+.fecha .anio{grid-column:1/-1;font-weight:500;letter-spacing:.5em;font-size:.8rem;color:var(--lila-hondo);padding-left:.5em}
+
+/* Lugar */
+.flor{position:absolute!important;z-index:0!important;width:120px;pointer-events:none;opacity:.95}
+.flor.a{top:-8px;left:-26px;transform:rotate(-8deg)}
+.flor.b{right:-34px;top:330px;transform:scaleX(-1) rotate(-10deg);width:110px;opacity:.9}
+.hora-valor{font-family:var(--caps);font-weight:300;font-size:2rem;letter-spacing:.14em;color:var(--crema);margin:.3rem 0 0;padding-left:.14em}
+.hora-valor small{font-family:var(--serif);font-weight:400;font-style:italic;font-size:.85rem;letter-spacing:0;color:var(--crema)}
+.lugar-pill{
+  display:inline-block;margin:1rem auto 1.4rem;padding:.85rem 1.5rem;border-radius:99px;
+  background:rgba(255,255,255,.28);font-family:var(--caps);font-weight:500;font-size:.82rem;letter-spacing:.08em;color:var(--lila-hondo);
+  max-width:100%;
+}
+.mapa-card{
+  background:#c8d0da;border-radius:28px;padding:1rem 1rem 1.2rem;max-width:300px;margin:0 auto;
+}
+.mapa-card img{display:block;width:100%;border-radius:4px;outline:2px solid var(--oro-claro);outline-offset:-2px;aspect-ratio:4/3;object-fit:cover}
+.btn{
+  display:inline-block;margin-top:1rem;background:#b3b077;color:var(--lila-hondo);
+  font-family:var(--caps);font-weight:500;letter-spacing:.1em;font-size:.8rem;text-transform:uppercase;text-decoration:none;
+  padding:.65rem 1.5rem;border-radius:99px;border:0;cursor:pointer;
+}
+.btn:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+
+/* Cuenta regresiva */
+.cuenta{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;max-width:330px;margin:0 auto;
+  padding:.7rem .5rem .6rem;border:1px solid var(--oro);background:rgba(255,255,255,.35);
+}
+.cuenta .t{font-family:var(--caps);font-weight:300;font-size:1.9rem;line-height:1.2;color:var(--lila-hondo);font-variant-numeric:tabular-nums}
+.cuenta .l{font-size:.58rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--lila-hondo);opacity:.85}
+.cuenta-tit{font-family:var(--caps);font-weight:500;font-size:.66rem;letter-spacing:.28em;color:var(--lila-hondo);margin:0 0 .6rem;padding-left:.28em}
+.fin-cuenta{font-family:var(--script);font-weight:200;font-style:italic;font-size:1.7rem;color:var(--lila-hondo)}
+
+/* Dress code */
+.colores{max-width:230px;margin:1.4rem auto 0;display:grid;gap:1.1rem;text-align:left}
+.color{display:flex;align-items:center;gap:1.1rem;font-size:1rem;font-weight:400;letter-spacing:.04em;color:var(--lila-hondo)}
+.color i{width:40px;height:40px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(60,40,20,.12),0 2px 6px rgba(60,40,20,.12)}
+.vestimenta{font-family:var(--caps);font-weight:600;font-size:.82rem;letter-spacing:.24em;text-transform:uppercase;color:var(--tinta);margin:.4rem 0 .2rem}
+.permitidos{color:var(--lila-hondo);font-weight:300;font-style:italic;font-size:1.05rem;margin:1.4rem 0 0}
+
+/* Referencias */
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:1.5rem}
+.refs figure{margin:0;min-width:0}
+.refs img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;box-shadow:0 6px 16px rgba(60,40,20,.25)}
+.refs figure:nth-child(even){margin-top:34px}
+.refs figcaption{font-size:.8rem;letter-spacing:.1em;color:var(--lila-hondo);margin-top:.4rem}
+
+/* Confirmación */
+.form{
+  background:var(--crema);border-radius:14px;padding:1.4rem 1.2rem 1.5rem;margin-top:1.4rem;text-align:left;
+  font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#2a2230;
+}
+.form label,.form legend{display:block;font-size:.85rem;margin:0 0 .35rem;padding:0}
+.form fieldset{border:0;padding:0;margin:0 0 1rem;min-width:0}
+.form input[type=text],.form textarea{
+  width:100%;font:inherit;font-size:1rem;padding:.6rem .7rem;border:1px solid #5d5566;border-radius:6px;background:#fff;color:#2a2230;margin-bottom:1rem;
+}
+.form textarea{min-height:76px;resize:vertical}
+.form input:focus-visible,.form textarea:focus-visible{outline:2px solid var(--lila-hondo);outline-offset:1px}
+.opcion{display:block;position:relative;margin-bottom:.6rem}
+.opcion input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opcion span{
+  display:block;padding:1rem .9rem;background:#e6e4de;border-radius:8px;border:2px solid transparent;font-size:.95rem;
+}
+.opcion input:checked + span{border-color:var(--lila-hondo);background:#e9dff0}
+.opcion input:focus-visible + span{outline:2px solid var(--lila-hondo);outline-offset:2px}
+.enviar{
+  display:block;width:100%;padding:.8rem;border:0;border-radius:99px;background:var(--lila-hondo);color:#fff;font:inherit;font-size:.9rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-align:center;text-decoration:none;cursor:pointer;
+}
+.enviar:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.estado{margin:.9rem 0 0;font-size:.9rem;min-height:1.3em;text-align:center}
+.estado.error{color:#8a1f3a}
+.gracias{display:none;text-align:center;padding:1rem 0}
+.gracias .script{font-size:1.9rem}
+.gracias p{font-family:var(--serif);font-size:.95rem;margin:.6rem 0 0}
+.form.listo form{display:none}
+.form.listo .gracias{display:block}
+.wa-link{display:inline-block;margin-top:.8rem}
+
+/* Cierre */
+.marco{
+  position:relative;margin:0 auto;max-width:300px;padding:2.2rem 1.6rem 2.6rem;
+  border:2px solid transparent;
+  border-image:linear-gradient(180deg,#b8860b,#fff3a0 50%,#c8960c) 1;
+}
+.marco h2{font-size:1.7rem;color:var(--lila-hondo);margin-bottom:1rem}
+.marco p{margin:0;color:var(--lila-hondo);font-size:.92rem;line-height:1.75}
+.rama{display:block;width:150px;margin:1.4rem auto 0}
+.firma{margin-top:2.2rem}
+.firma .script{font-size:3.4rem;color:var(--lila-hondo)}
+.firma .caps{font-size:.66rem;color:var(--lila-hondo);margin-top:.5rem}
+
+/* ---------- Tablet y computadora ---------- */
+@media (min-width:700px){
+  body{font-size:17px}
+  .hoja{padding-block:4.5rem}
+  .mensaje p{font-size:1rem}
+  .refs{max-width:860px!important;grid-template-columns:repeat(4,1fr);gap:18px}
+  .refs figure:nth-child(even){margin-top:42px}
+  .flor{width:170px}
+  .flor.a{left:2vw}
+  .flor.b{right:2vw;width:180px}
+  .marco{max-width:380px}
+}
+@media (min-width:900px){
+  /* Portada: el sobre completo cabe en la pantalla */
+  .portada{padding-block:2rem;min-height:100svh;align-items:center}
+  .portada > .sobre{
+    width:min(100%,calc((100svh - 4rem) * 533 / 800));
+    box-shadow:0 24px 60px rgba(60,20,80,.35);
+  }
+  /* Foto a la izquierda, reproductor a la derecha */
+  #abrir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(92svh,820px)}
+  #abrir .foto-bloque{position:relative}
+  #abrir .foto{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+  .ola{display:none}
+  .reproductor{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-block:3rem}
+  .reproductor > *{max-width:340px;width:100%}
+  .reproductor .siguiente{width:auto}
+  .nombre{font-size:1.9rem}
+  .cuenta{max-width:420px}
+  .cuenta .t{font-size:2.4rem}
+  .colores{max-width:260px}
+  .color{font-size:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .portada .sello,.portada .abajo{animation:none}
+}
+</style>
+
+</head>
+<body>
+<main class="tira">
+
+  <!-- Portada -->
+  <section class="hoja portada" id="portada" aria-label="Portada">
+    <div class="sobre">
+      <p class="caps toca">¡Toca el sello!</p>
+      <button class="sello" id="sello" type="button" aria-label="Abrir la invitación y dar play a la música"></button>
+      <svg class="abajo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 15l9-9 9 9"/></svg>
+    </div>
+  </section>
+
+  <!-- Foto y reproductor -->
+  <section id="abrir" aria-label="Dami">
+    <div class="foto-bloque">
+      <img class="foto" src="img/dami.jpg" alt="Dami con su vestido lila de quinceañera, sosteniendo un ramo de flores">
+      <svg class="ola" viewBox="0 0 440 48" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 26C60 6 110 6 170 22s120 22 180 4 60-8 90-2V48H0z" fill="#f8f5ee"/>
+        <path d="M0 34C60 16 110 16 170 30s120 20 180 4 60-6 90-2V48H0z" fill="#b596c4"/>
+      </svg>
+    </div>
+    <div class="hoja papel-lila reproductor">
+      <h1 class="nombre">XV DAMI</h1>
+      <p class="caps" style="font-size:.8rem;letter-spacing:.3em;margin:.9rem 0 0;color:var(--tinta)">¡ Dale play !</p>
+      <p class="cancion" id="cancion">La Medalla · Camilo y Evaluna Montaner</p>
+      <div class="pista" aria-hidden="true"><b id="progreso"></b></div>
+      <div class="controles">
+        <button class="ctl" id="atras" type="button" aria-label="Volver al inicio de la canción"><svg viewBox="0 0 24 24"><path d="M11 6v12L2 12zM21 6v12l-9-6z"/></svg></button>
+        <button class="ctl play" id="play" type="button" aria-label="Reproducir música"><svg id="icono-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        <button class="ctl" id="adelante" type="button" aria-label="Adelantar 10 segundos"><svg viewBox="0 0 24 24"><path d="M13 6v12l9-6zM3 6v12l9-6z"/></svg></button>
+      </div>
+      <p class="nota-musica" id="nota-musica" role="status"></p>
+      <a class="siguiente" href="#mensaje">Siguiente
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- Mensaje y fecha -->
+  <section class="hoja papel-lila" id="mensaje" aria-label="Mensaje y fecha">
+    <div class="mensaje">
+      <p>Hoy celebro con mucha ilusión la llegada de una nueva etapa, llevando conmigo los sueños que me inspiran, las experiencias que me han formado y la gratitud por cada persona que ha sido parte de mi historia.</p>
+      <p>En esta ocasión tan especial, quisiera compartir mi alegría contigo, porque tu presencia y el lugar que ocupas en mi vida hacen que este momento sea aún más significativo. Será muy especial contar contigo en un recuerdo que guardaré siempre con cariño.</p>
+      <p class="versiculo">«Doy gracias a mi Dios siempre que me acuerdo de vosotros».<small>Filipenses 1:3</small></p>
+      <p>¡Gracias por formar parte de esta nueva etapa de mi vida!</p>
+    </div>
+    <div class="filete" aria-hidden="true"><i></i></div>
+    <h2 class="script titulo">Fecha:</h2>
+    <div class="fecha">
+      <div class="dia-sem">MARTES</div>
+      <div class="mes">DICIEMBRE</div>
+      <div class="num">15</div>
+      <div class="anio">2026</div>
+    </div>
+    <a class="siguiente" href="#lugar" style="margin-top:2rem">Siguiente
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </section>
+
+  <!-- Hora y lugar -->
+  <section class="hoja papel-lila" id="lugar" aria-label="Hora y lugar">
+    <img class="flor a" src="img/flor.png" alt="">
+    <h2 class="script titulo">Hora:</h2>
+    <p class="hora-valor">7:00 PM <small>(Puntual)</small></p>
+    <div class="filete" aria-hidden="true"><i></i></div>
+    <h2 class="script titulo">Lugar:</h2>
+    <div class="lugar-pill">Mestizo · Restaurant · Palma Real</div>
+    <div class="mapa-card">
+      <img src="img/mapa.jpg" alt="Mapa con la ubicación de Mestizo Punta Cana, en Palma Real Plaza">
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Mestizo+Restaurant+Palma+Real+Punta+Cana" target="_blank" rel="noopener">Ver ubicación</a>
+    </div>
+    <a class="siguiente" href="#vestimenta" style="margin-top:2rem">Siguiente
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </section>
+
+  <!-- Cuenta regresiva y dress code -->
+  <section class="hoja papel-beige" id="vestimenta" aria-label="Cuenta regresiva y código de vestimenta">
+    <img class="flor b" src="img/flor.png" alt="">
+    <p class="cuenta-tit caps">Mis XV · Cuenta regresiva</p>
+    <div class="cuenta" id="cuenta" role="timer" aria-live="off">
+      <div><div class="t" id="c-d">--</div><div class="l">Días</div></div>
+      <div><div class="t" id="c-h">--</div><div class="l">Horas</div></div>
+      <div><div class="t" id="c-m">--</div><div class="l">Min</div></div>
+      <div><div class="t" id="c-s">--</div><div class="l">Seg</div></div>
+    </div>
+    <div class="filete" aria-hidden="true"><i></i></div>
+    <h2 class="script titulo">Dress code:</h2>
+    <p class="vestimenta">Formal Elegante</p>
+    <p class="permitidos">Colores permitidos</p>
+    <div class="colores">
+      <div class="color"><i style="background:#ffffff"></i>Blanco</div>
+      <div class="color"><i style="background:#e6dcc3"></i>Beige</div>
+      <div class="color"><i style="background:#f1e3bd"></i>Champagne</div>
+      <div class="color"><i style="background:#b9b08c"></i>Greige</div>
+    </div>
+    <div class="filete" aria-hidden="true"><i></i></div>
+    <h2 class="script titulo">Referencias:</h2>
+    <p class="caps" style="font-size:.85rem;margin:0;color:var(--tinta)">Dress code</p>
+    <div class="refs">
+      <figure><img src="img/ref1.jpg" alt="Referencia de vestido blanco midi para invitada"></figure>
+      <figure><img src="img/ref2.jpg" alt="Referencia de vestido largo champagne con abertura"></figure>
+      <figure><img src="img/ref3.jpg" alt="Referencia de traje beige con camisa blanca para invitado"></figure>
+      <figure><img src="img/ref4.jpg" alt="Referencia de pantalón beige y camisa blanca para invitado"></figure>
+    </div>
+    <a class="siguiente" href="#confirmar" style="margin-top:2rem">Siguiente
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </section>
+
+  <!-- Confirmación -->
+  <section class="hoja papel-beige" id="confirmar" aria-label="Confirma tu asistencia">
+    <h2 class="script titulo">Confirma tu asistencia</h2>
+    <p style="margin:0;font-size:1.2rem">¡No te lo pierdas!</p>
+    <div class="form" id="form-caja">
+      <form id="rsvp" novalidate>
+        <label for="nombre">Nombre:</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="given-name" required>
+        <label for="apellido">Apellido:</label>
+        <input id="apellido" name="apellido" type="text" autocomplete="family-name" required>
+        <fieldset>
+          <legend>¿Podrás acompañarme en esta celebración?</legend>
+          <label class="opcion"><input type="radio" name="asiste" value="si" id="asiste-si"><span>SIII allí estaré, no me lo perderé</span></label>
+          <label class="opcion"><input type="radio" name="asiste" value="no" id="asiste-no"><span>No</span></label>
+        </fieldset>
+        <label for="comentario">¿Tienes alguna observación o comentario?</label>
+        <textarea id="comentario" name="comentario"></textarea>
+        <a class="enviar" id="enviar" role="button" href="https://wa.me/18494300615" target="_blank" rel="noopener">Enviar</a>
+        <p class="estado" id="estado" role="status"></p>
+      </form>
+      <div class="gracias" id="gracias" role="status">
+        <p class="script" id="gracias-titulo">¡Gracias!</p>
+        <p id="gracias-texto"></p>
+        <a class="btn wa-link" id="wa-link" href="#" target="_blank" rel="noopener" hidden>Avisar también por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="hoja papel-beige" id="cierre" aria-label="Sé parte de mi sueño" style="padding-block:3.4rem 4rem">
+    <div class="marco">
+      <h2 class="script">Sé parte de mi sueño</h2>
+      <p>Los momentos más bonitos se vuelven inolvidables cuando se comparten con personas especiales. Ven a reír, a bailar y a celebrar conmigo esta nueva etapa. Tu cariño y tu presencia hará que esta noche brille aún más.</p>
+      <svg class="rama" viewBox="0 0 150 30" aria-hidden="true">
+        <defs><linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8860b"/><stop offset=".5" stop-color="#fff3a0"/><stop offset="1" stop-color="#c8960c"/></linearGradient></defs>
+        <path d="M6 20C40 8 70 28 100 16s34-4 44-8" fill="none" stroke="url(#oro)" stroke-width="2" stroke-linecap="round"/>
+        <g fill="url(#oro)">
+          <path d="M30 14l3-8 3 8-8-3 8-3z" transform="translate(0,2)"/>
+          <path d="M62 24l3-8 3 8-8-3 8-3z"/>
+          <path d="M95 14l3-8 3 8-8-3 8-3z"/>
+          <path d="M126 10l3-8 3 8-8-3 8-3z"/>
+        </g>
+      </svg>
+    </div>
+    <div class="firma">
+      <p class="script">Dami</p>
+      <p class="caps">XV años · 15 · 12 · 2026</p>
+    </div>
+  </section>
+
+</main>
+
+<audio id="audio" src="musica.mp3" preload="none" loop></audio>
+
+<script>
+(function(){
+  /* ---------- Cuenta regresiva: martes 15 de diciembre de 2026, 7:00 PM (hora de Santo Domingo, UTC-4) ---------- */
+  var objetivo = new Date('2026-12-15T19:00:00-04:00').getTime();
+  var elD=document.getElementById('c-d'),elH=document.getElementById('c-h'),elM=document.getElementById('c-m'),elS=document.getElementById('c-s');
+  function dos(n){return String(n).padStart(2,'0')}
+  function tick(){
+    var d=objetivo-Date.now();
+    if(d<=0){
+      document.getElementById('cuenta').innerHTML='<p class="fin-cuenta" style="grid-column:1/-1;margin:0">¡Hoy es el gran día!</p>';
+      return false;
+    }
+    var s=Math.floor(d/1000);
+    elD.textContent=Math.floor(s/86400);
+    elH.textContent=dos(Math.floor(s%86400/3600));
+    elM.textContent=dos(Math.floor(s%3600/60));
+    elS.textContent=dos(s%60);
+    return true;
+  }
+  if(tick()){var iv=setInterval(function(){if(!tick())clearInterval(iv)},1000)}
+
+  /* ---------- Música ---------- */
+  var audio=document.getElementById('audio'),btnPlay=document.getElementById('play'),icono=document.getElementById('icono-play');
+  var prog=document.getElementById('progreso'),nota=document.getElementById('nota-musica');
+  var PLAY='M8 5v14l11-7z',PAUSE='M6 5h4v14H6zM14 5h4v14h-4z';
+  var sinAudio=false;
+  audio.addEventListener('error',function(){sinAudio=true;nota.textContent='La música todavía no está cargada en esta invitación.';icono.firstElementChild.setAttribute('d',PLAY)});
+  function pintar(){
+    var sonando=!audio.paused&&!sinAudio;
+    icono.firstElementChild.setAttribute('d',sonando?PAUSE:PLAY);
+    btnPlay.setAttribute('aria-label',sonando?'Pausar música':'Reproducir música');
+  }
+  function alternar(){
+    if(audio.paused){var p=audio.play();if(p&&p.catch)p.catch(function(){sinAudio=true;nota.textContent='La música todavía no está cargada en esta invitación.';pintar()})}
+    else audio.pause();
+  }
+  btnPlay.addEventListener('click',alternar);
+  audio.addEventListener('play',pintar);audio.addEventListener('pause',pintar);
+  audio.addEventListener('timeupdate',function(){if(audio.duration)prog.style.width=(audio.currentTime/audio.duration*100)+'%'});
+  document.getElementById('atras').addEventListener('click',function(){try{audio.currentTime=0}catch(e){}});
+  document.getElementById('adelante').addEventListener('click',function(){try{audio.currentTime=Math.min((audio.duration||0),audio.currentTime+10)}catch(e){}});
+
+  /* Tocar el sello abre la invitación y arranca la música */
+  var reducir=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('sello').addEventListener('click',function(){
+    if(audio.paused){var p=audio.play();if(p&&p.catch)p.catch(function(){})}
+    document.getElementById('abrir').scrollIntoView({behavior:reducir?'auto':'smooth',block:'start'});
+  });
+
+  /* ---------- Confirmación de asistencia: el botón Enviar abre WhatsApp con el mensaje escrito ---------- */
+  var WHATSAPP='18494300615';
+  var form=document.getElementById('rsvp'),estado=document.getElementById('estado'),enviar=document.getElementById('enviar');
+  var caja=document.getElementById('form-caja');
+  var dbRef=null;
+  if(window.claude&&window.claude.use){window.claude.use('db').then(function(d){dbRef=d}).catch(function(){dbRef=null})}
+
+  function mensaje(){
+    return 'Hola, soy '+form.nombre.value.trim()+' '+form.apellido.value.trim()+'. '+
+      (form.asiste.value==='si'?'¡Confirmo que estaré en los XV de Dami!':'Lamentablemente no podré asistir a los XV de Dami.')+
+      (form.comentario.value.trim()?' Comentario: '+form.comentario.value.trim():'');
+  }
+  function enlace(){return 'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(mensaje())}
+  function falta(){
+    if(!form.nombre.value.trim()||!form.apellido.value.trim())return 'Escribe tu nombre y apellido.';
+    if(!form.asiste.value)return 'Elige si podrás acompañarme.';
+    return '';
+  }
+  /* Copia de respaldo en la página (solo la ve el dueño); si no se puede guardar, no pasa nada. */
+  function guardar(){
+    if(!dbRef||!window.claude)return;
+    var registro={nombre:form.nombre.value.trim(),apellido:form.apellido.value.trim(),asiste:form.asiste.value,comentario:form.comentario.value.trim(),fecha:new Date().toISOString()};
+    window.claude.use('user').then(function(u){return u?u.id():null}).then(function(uid){
+      if(uid)return dbRef.collection('rsvp').doc(uid).set(registro);
+    }).catch(function(){});
+  }
+  enviar.addEventListener('click',function(e){
+    var f=falta();
+    if(f){e.preventDefault();estado.className='estado error';estado.textContent=f;return}
+    estado.className='estado';estado.textContent='';
+    var url=enlace();
+    enviar.href=url;
+    guardar();
+    var si=form.asiste.value==='si';
+    document.getElementById('gracias-titulo').textContent=si?'¡Te espero!':'¡Gracias por avisar!';
+    document.getElementById('gracias-texto').textContent='Se abrió WhatsApp con tu mensaje. Toca enviar allí para que me llegue tu respuesta.';
+    var wa=document.getElementById('wa-link');
+    wa.href=url;wa.textContent='Abrir WhatsApp otra vez';wa.hidden=false;
+    caja.classList.add('listo');
+  });
+  /* Enter dentro del formulario no envía nada: se avisa dónde tocar */
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=falta();
+    estado.className=f?'estado error':'estado';
+    estado.textContent=f||'Toca el botón Enviar para abrir WhatsApp.';
+  });
+})();
+</script>
+
+</body>
+</html>
